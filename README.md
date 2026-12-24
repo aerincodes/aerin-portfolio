@@ -11,7 +11,7 @@ Plain HTML and CSS, with Three.js for the 3D. Open `index.html`, or host the fol
 | Text, projects, links | `index.html` |
 | WhatsApp number and email used by the form | `ME` near the top of `src/main.js` |
 | Colours | `:root` in `assets/css/style.css` for the page, `PAINTS` in `src/stage.js` for the 3D |
-| The mask | `src/armour.js` |
+| The masks | `src/armour.js` (red), `src/panther.js` (black), `src/head.js` (shared) |
 | The power core | `src/core.js` |
 
 After editing anything in `src/`, rebuild:

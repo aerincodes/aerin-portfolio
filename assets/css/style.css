@@ -118,7 +118,7 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.12; letter-spacing: -.0
   clip-path: inset(-30% 100% -30% -10%); animation: spray .7s 1.55s cubic-bezier(.5, 0, .2, 1) forwards;
 }
 @keyframes spray { to { clip-path: inset(-30% -15% -30% -10%); } }
-.mask-hit { position: absolute; z-index: 4; left: 14%; right: 14%; top: 26%; height: 42%; background: none; border: 0; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.mask-hit { position: absolute; z-index: 4; left: 14%; right: 14%; top: 26%; height: 42%; background: none; border: 0; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .hero-copy { position: absolute; z-index: 5; inset: auto var(--gut) calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
 .hero-copy .btn { flex: 1 1 auto; }
 .pitch { font-size: 1.22rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }

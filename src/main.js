@@ -28,7 +28,7 @@ function setPaint(black) {
   root.dataset.paint = black ? 'black' : 'red';
   state.black = black;
   paintBtn.setAttribute('aria-pressed', black);
-  paintBtn.setAttribute('aria-label', black ? 'Switch the armour to red and gold' : 'Switch the armour to black and violet');
+  paintBtn.setAttribute('aria-label', black ? 'Switch to the red and gold mask' : 'Switch to the black and violet mask');
   themeMeta.content = black ? '#17131f' : '#a50d18';
   try { localStorage.setItem('aerin-paint', black ? 'black' : 'red'); } catch (e) { /* private mode */ }
 }
@@ -40,7 +40,22 @@ const hero = $('.hero'), pin = $('.hero-pin'), shut = $('#hero-shut'), opened = 
 let manual = null; // null: follow the scroll, 1 / 0: the visitor opened / closed it
 const noThree = root.classList.contains('no-3d');
 function flip() { manual = state.open > 0.5 ? 0 : 1; onScroll(); }
-$('#mask-hit').addEventListener('click', flip);
+const hit = $('#mask-hit');
+// drag sideways to turn the mask and look at its side; a plain tap opens it
+let grab = null, turned = false, rest = 0;
+hit.addEventListener('pointerdown', (e) => { clearTimeout(rest); grab = { x: e.clientX, from: state.spin || 0 }; turned = false; });
+addEventListener('pointermove', (e) => {
+  if (!grab) return;
+  const d = e.clientX - grab.x;
+  if (!turned && Math.abs(d) < 8) return;
+  turned = true; state.held = true;
+  state.spin = Math.max(-1.55, Math.min(1.55, grab.from + (d / Math.min(innerWidth, 620)) * 3.4));
+}, { passive: true });
+for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => {
+  if (!grab) return;
+  grab = null; state.held = false; rest = setTimeout(() => { state.spin = 0; }, 1600);
+});
+hit.addEventListener('click', () => { if (turned) turned = false; else flip(); });
 $$('[data-mask]').forEach((b) => b.addEventListener('click', () => {
   flip();
   // keep keyboard users on the matching button in the other panel

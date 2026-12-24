@@ -2,6 +2,7 @@
 // <canvas data-stage="..."> and only the ones on screen are drawn.
 import * as THREE from 'three';
 import { buildMask } from './armour.js';
+import { buildPanther, pantherPaint } from './panther.js';
 import { buildCore } from './core.js';
 
 const PAINTS = {
@@ -77,8 +78,22 @@ export function createStages({ photo, reduced, onSlow }) {
   /* ---------- hero scene ---------- */
   const hero = new THREE.Scene(); hero.environment = env;
   const maskMats = paintSet();
-  const mask = buildMask(maskMats);
-  const rig = new THREE.Group(); rig.add(mask.root); hero.add(rig);
+  const rig = new THREE.Group(); hero.add(rig);
+  // one helmet per paint; each is made the first time it is needed
+  const makers = { red: (pause) => buildMask(maskMats, pause), black: (pause) => buildPanther(pantherPaint(maskMats), pause) }, masks = {};
+  let touched = 0;
+  for (const e of ['scroll', 'pointerdown', 'pointermove']) addEventListener(e, () => { touched = performance.now(); }, { passive: true });
+  // Plates are made one at a time. A helmet nobody has asked for yet waits until
+  // the visitor is still; once it is wanted, the rest follow without a break.
+  const pauseFor = (name) => () => new Promise((go) => {
+    const look = () => (!mask || (state.black ? 'black' : 'red') === name ? setTimeout(go) : performance.now() - touched > 600 ? setTimeout(go, 40) : setTimeout(look, 150));
+    look();
+  });
+  const helmet = (name) => {
+    if (!masks[name]) { masks[name] = makers[name](pauseFor(name)); masks[name].root.visible = false; rig.add(masks[name].root); }
+    return masks[name];
+  };
+  let mask = null; // the one on show
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-2, 4, 5); hero.add(key);
   const rimL = new THREE.PointLight(PAINTS.red.rim, 26, 12); rimL.position.set(-3, -1.5, -1.5); hero.add(rimL);
   const rimR = rimL.clone(); rimR.position.x = 3; hero.add(rimR);
@@ -118,8 +133,8 @@ export function createStages({ photo, reduced, onSlow }) {
   coreRig.add(wave);
 
   /* ---------- state driven by the page ---------- */
-  const state = { open: 0, layers: 0, focus: -1, power: 0, black: false, px: 0, py: 0, shutTop: 0.8, openTop: 0.68, cardTop: 0.56, nameMid: 0.2 };
-  const live = { open: 0, layers: 0, power: 1, black: 0, px: 0, py: 0, focus: [0, 0, 0], intro: reduced ? 0 : 1, fire: 0, discBlack: false };
+  const state = { open: 0, layers: 0, focus: -1, power: 0, black: false, px: 0, py: 0, spin: 0, shutTop: 0.8, openTop: 0.68, cardTop: 0.56, nameMid: 0.2 };
+  const live = { open: 0, layers: 0, power: 1, black: 0, px: 0, py: 0, spin: 0, focus: [0, 0, 0], intro: reduced ? 0 : 1, fire: 0, swap: 0, discBlack: false };
   const cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
 
   function paintTick(dt) {
@@ -133,7 +148,17 @@ export function createStages({ photo, reduced, onSlow }) {
     if (live.discBlack !== state.black) { live.discBlack = state.black; drawDisc(PAINTS[state.black ? 'black' : 'red'].disc); }
   }
 
+  // when the paint changes, the other helmet flies together in place of this one
+  function pickHelmet() {
+    const next = helmet(state.black ? 'black' : 'red');
+    if (next === mask || !next.built) return;
+    if (mask) { mask.root.visible = false; if (!reduced) { live.swap = 1; live.intro = Math.max(live.intro, 0.72); } }
+    mask = next; mask.root.visible = true;
+  }
+
   function drawHero(w, h, t, dt) {
+    pickHelmet();
+    live.swap = Math.max(0, live.swap - dt / 0.55);
     const a = w / h, tall = a < 0.85;
     live.open = reduced ? state.open : damp(live.open, state.open, 7, dt);
     if (live.intro > 0) live.intro = Math.max(0, live.intro - dt / 1.7);
@@ -145,7 +170,8 @@ export function createStages({ photo, reduced, onSlow }) {
     const yC = (0.5 - (tall ? Math.min(0.475, state.shutTop - 1.42 / cH) : 0.575)) * cH, yO = (0.5 - (tall ? state.openTop / 2 + 0.005 : 0.515)) * oH + 0.33;
     rig.position.set(tall ? 0 : lerp(0, oH * a * 0.225, k), lerp(yC, yO, k), 0);
     const sway = reduced ? 0 : 1;
-    rig.rotation.y = lerp(live.px * 0.5 + Math.sin(t * 0.55) * 0.16 * sway, live.px * 0.14 + Math.sin(t * 0.5) * 0.03 * sway, k) + io * io * 1.1;
+    live.spin = damp(live.spin, state.spin, state.held ? 16 : 3.5, dt);
+    rig.rotation.y = lerp(clamp(live.px * 0.5 * (1 - Math.min(1, Math.abs(live.spin))) + Math.sin(t * 0.55) * 0.16 * sway + live.spin, -1.6, 1.6), live.px * 0.14 + Math.sin(t * 0.5) * 0.03 * sway, k) + io * io * 1.1;
     rig.rotation.x = lerp(0.07 + live.py * 0.26 + Math.sin(t * 0.8) * 0.03 * sway, live.py * 0.08, k);
 
     const sx = tall ? oH * a * 0.47 : 2.95, sy = 2.75;
@@ -164,7 +190,8 @@ export function createStages({ photo, reduced, onSlow }) {
     const flick = reduced ? 1 : io > 0.02 ? (Math.sin(io * 90) > 0.2 ? 0.25 : 0) : 1;
     mask.eyes.visible = flick > 0;
     maskMats.halo.opacity = (0.75 + Math.sin(t * 2.2) * 0.12 * sway) * flick * (1 + o * 2);
-    const bell = Math.exp(-Math.pow((o - 0.27) / 0.1, 2));
+    mask.pulse?.((0.86 + Math.sin(t * 1.9) * 0.14 * sway) * lerp(1, 0.3, smooth(0.02, 0.4, io)));
+    const bell = Math.max(Math.exp(-Math.pow((o - 0.27) / 0.1, 2)), live.swap * 0.8);
     flash.visible = bell > 0.01; flash.material.opacity = clamp(bell * 1.4); flash.scale.setScalar(2 + bell * 8);
 
     const show = smooth(0.2, 0.36, o);
@@ -241,10 +268,17 @@ export function createStages({ photo, reduced, onSlow }) {
       s.ctx.drawImage(size, 0, 0);
     }
     // if a phone can't keep up, draw fewer pixels rather than fewer frames
+    // (frames lost while a helmet is being made don't count)
+    if (Object.values(masks).some((m) => !m.built)) frames = 0;
     if (++frames > 40) { slow = slow * 0.95 + raw * 0.05; if (slow > 0.03 && ratio > 1) { ratio = Math.max(1, ratio - 0.35); slow = 0.016; frames = 0; onSlow?.(ratio); } }
   }
-  const start = async () => { await mask.done; last = performance.now(); requestAnimationFrame(frame); };
+  // the page sets the paint right after this runs, so choose the first helmet then
+  const first = Promise.resolve().then(() => helmet(state.black ? 'black' : 'red').done);
+  const start = async () => {
+    await first; last = performance.now(); requestAnimationFrame(frame);
+    setTimeout(() => { helmet('red'); helmet('black'); }, 2500); // have the other one ready for the button
+  };
   ready.then(start, start);
 
-  return { state, live, ready, fire() { live.fire = 1; }, info: () => ({ tris: gl.info.render.triangles, calls: gl.info.render.calls, ratio }) };
+  return { state, live, ready, fire() { live.fire = 1; }, info: () => ({ tris: gl.info.render.triangles, calls: gl.info.render.calls, ratio, helmet: Object.keys(masks).find((k) => masks[k] === mask), ready: Object.keys(masks).filter((k) => masks[k].built) }) };
 }
