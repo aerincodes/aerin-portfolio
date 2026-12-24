@@ -1,0 +1,14 @@
+{
+  "name": "aerin-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aryan (aerin): freelance portfolio with a 3D armour theme",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --loader:.webp=dataurl --format=iife --target=es2020 --outfile=assets/js/app.js",
+    "watch": "esbuild src/main.js --bundle --loader:.webp=dataurl --sourcemap=inline --format=iife --target=es2020 --outfile=assets/js/app.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}

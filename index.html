@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-paint="red">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aryan aka aerin | Freelance web, AI and 3D developer</title>
+  <meta name="description" content="Aryan (aerin) is a freelance developer in Udaipur, India. Web apps, AI tools and 3D websites." />
+  <meta name="theme-color" content="#a50d18" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aerincodes.github.io/aerin-portfolio/" />
+  <meta property="og:title" content="Aryan aka aerin | Freelance developer" />
+  <meta property="og:description" content="Web apps, AI tools and 3D websites. Tap the mask." />
+  <meta property="og:image" content="https://aerincodes.github.io/aerin-portfolio/assets/img/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/big-shoulders-stencil.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('aerin-paint') === 'black') document.documentElement.dataset.paint = 'black'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 100 92"><path fill="currentColor" d="M50 0 100 92H74L50 46 26 92H0Z" /></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M6 18 18 6M8 6h10v10" /></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#home" aria-label="aerin, back to top"><svg aria-hidden="true"><use href="#mark" /></svg><span>aerin</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#builds">Builds</a><a href="#receipts">Receipts</a>
+    </nav>
+    <button class="paint" id="paint" type="button" aria-pressed="false" aria-label="Switch the armour to black and violet">
+      <i class="chip chip-red"></i><i class="chip chip-black"></i><span class="paint-word">Repaint</span>
+    </button>
+    <a class="btn btn-top" href="#contact">Hire me</a>
+  </header>
+
+  <main id="main">
+    <!-- 1. The mask -->
+    <section class="hero" id="home">
+      <div class="hero-pin">
+        <h1 class="name"><span class="name-big" aria-hidden="true">ARYAN</span><span class="sr">Aryan, code name aerin</span></h1>
+        <canvas data-stage="hero" aria-hidden="true"></canvas>
+        <img class="hero-still" src="assets/img/aryan-cutout.webp" width="900" height="1276" loading="lazy" alt="Aryan, with curly hair, a white shirt and a dark tie" />
+        <button class="mask-hit" id="mask-hit" type="button" tabindex="-1" aria-hidden="true"></button>
+        <span class="tag" aria-hidden="true">aerin</span>
+
+        <div class="hero-copy hero-shut" id="hero-shut">
+          <p class="pitch">Freelance developer in Udaipur. I build web apps, AI tools and 3D websites.</p>
+          <div class="row">
+            <a class="btn" href="#contact">Start a project</a>
+            <button class="btn btn-line" type="button" data-mask>Open the mask</button>
+          </div>
+        </div>
+
+        <div class="hero-copy hero-open" id="hero-open">
+          <h2>Hi, I&rsquo;m the one inside.</h2>
+          <p>Aryan in real life, aerin in the code. By day I build AI automation at Golden Birds Mining. I take on freelance projects too.</p>
+          <div class="row">
+            <a class="btn" href="#builds">See my builds</a>
+            <button class="btn btn-line" type="button" data-mask>Close the mask</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hazard tape -->
+    <div class="tapes" aria-label="Tools I use: Python, Flask, JavaScript, Three.js, OpenAI API, Node.js, SQL, Git">
+      <div class="tape tape-a" aria-hidden="true"><div class="tape-run" data-tape="Python|Three.js|OpenAI API|Flask|JavaScript|SQLAlchemy"></div></div>
+      <div class="tape tape-b" aria-hidden="true"><div class="tape-run" data-tape="Web apps|AI tools|3D websites|Automation|Admin panels|Built phone first"></div></div>
+    </div>
+
+    <!-- 2. The core, taken apart -->
+    <section class="services" id="services">
+      <div class="services-pin">
+        <canvas data-stage="services" aria-hidden="true"></canvas>
+        <header class="services-head">
+          <h2>Your project, taken apart.</h2>
+          <p>Every good build has three layers. I can make one of them, or the whole thing.</p>
+        </header>
+        <article class="layer" data-layer="0">
+          <p class="layer-name">The front</p>
+          <h3>Websites people remember</h3>
+          <p>3D scenes, smooth motion, and layouts made for phones first. You&rsquo;re scrolling one right now.</p>
+          <ul class="kit"><li>Three.js</li><li>JavaScript</li><li>HTML &amp; CSS</li></ul>
+        </article>
+        <article class="layer" data-layer="1">
+          <p class="layer-name">The power</p>
+          <h3>AI that does the boring part</h3>
+          <p>AI features, automations and file-conversion tools, with a backup plan for when the AI call fails.</p>
+          <ul class="kit"><li>OpenAI API</li><li>Claude</li><li>Gemini</li><li>Python</li></ul>
+        </article>
+        <article class="layer" data-layer="2">
+          <p class="layer-name">The frame</p>
+          <h3>Web apps that hold up</h3>
+          <p>Logins, databases, admin panels, PDFs and APIs. The parts nobody notices until they break.</p>
+          <ul class="kit"><li>Flask</li><li>SQLAlchemy</li><li>Node.js</li><li>SQLite</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Builds -->
+    <section class="builds" id="builds">
+      <header class="builds-head">
+        <h2>Don&rsquo;t just look. Click&nbsp;them.</h2>
+        <p>The factory, shop and gym sites are demos I made on my own to show what&rsquo;s possible. The two planners are full apps with their code on GitHub.</p>
+      </header>
+
+      <div class="stack">
+        <article class="build" data-tone="ink">
+          <div class="shot"><div class="shot-3d">
+            <img class="desk" src="assets/img/projects/nahar-desk.webp" width="1280" height="800" alt="Nahar Colours home page on a computer" loading="lazy" />
+            <img class="phone" src="assets/img/projects/nahar-phone.webp" width="624" height="1350" alt="Nahar Colours home page on a phone" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>Nahar Colours</h3>
+            <p>A ceramic glaze maker&rsquo;s site with a colour lab. Mix a shade, see it in a room, then send the recipe on WhatsApp.</p>
+            <ul class="kit"><li>Demo</li><li>Three.js</li><li>Installs like an app</li></ul>
+            <a class="btn" href="https://nahar-colours.vercel.app" target="_blank" rel="noopener">Open the site<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+
+        <article class="build" data-tone="red">
+          <div class="shot"><div class="shot-3d">
+            <img class="desk" src="assets/img/projects/style-story-desk.webp" width="1280" height="800" alt="Style Story shop on a computer" loading="lazy" />
+            <img class="phone" src="assets/img/projects/style-story-phone.webp" width="624" height="1350" alt="Style Story shop on a phone" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>Style Story</h3>
+            <p>A streetwear shop with a 3D clothes rack, 360&deg; product views, a cart and a sample checkout.</p>
+            <ul class="kit"><li>Demo</li><li>Three.js</li><li>Online shop</li></ul>
+            <a class="btn" href="https://style-story-five.vercel.app" target="_blank" rel="noopener">Open the site<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+
+        <article class="build" data-tone="paper">
+          <div class="shot"><div class="shot-3d">
+            <img class="desk" src="assets/img/projects/delta-desk.webp" width="1280" height="800" alt="Delta Fitness home page on a computer" loading="lazy" />
+            <img class="phone" src="assets/img/projects/delta-phone.webp" width="624" height="1350" alt="Delta Fitness home page on a phone" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>Delta Fitness</h3>
+            <p>A gym site with separate logins for members, trainers and the owner. Members get workout and diet plans as PDFs.</p>
+            <ul class="kit"><li>Demo</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul>
+            <a class="btn" href="https://delta-fitness-phi.vercel.app" target="_blank" rel="noopener">Open the site<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+
+        <article class="build" data-tone="ink">
+          <div class="shot"><div class="shot-3d">
+            <img class="desk" src="assets/img/projects/micro-quartz-desk.webp" width="1280" height="800" alt="Micro Quartz home page on a computer" loading="lazy" />
+            <img class="phone" src="assets/img/projects/micro-quartz-phone.webp" width="624" height="1350" alt="Micro Quartz home page on a phone" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>Micro Quartz</h3>
+            <p>A quartz factory you scroll through in 3D, with a grade finder and a slab calculator for buyers.</p>
+            <ul class="kit"><li>Demo</li><li>Three.js</li><li>WhatsApp enquiries</li></ul>
+            <a class="btn" href="https://micro-quartz.vercel.app" target="_blank" rel="noopener">Open the site<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+
+        <article class="build" data-tone="red">
+          <div class="shot"><div class="shot-3d two">
+            <img class="desk" src="assets/img/projects/diet-plan.webp" width="1200" height="750" alt="Diet plan results with BMI, calories and macros" loading="lazy" />
+            <img class="desk over" src="assets/img/projects/diet-meals.webp" width="1200" height="750" alt="Meals for the week with calories for each dish" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>AI Diet Plan Generator</h3>
+            <p>Seven days of meals from your body, goal, diet and allergies. If the AI call fails, a rule-based engine writes the plan.</p>
+            <ul class="kit"><li>Python</li><li>Flask</li><li>OpenAI API</li><li>SQLite</li></ul>
+            <a class="btn" href="https://github.com/aerincodes/ai-diet-plan-generator" target="_blank" rel="noopener">Read the code<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+
+        <article class="build" data-tone="paper">
+          <div class="shot"><div class="shot-3d two">
+            <img class="desk" src="assets/img/projects/fitplanner.webp" width="1200" height="750" alt="FitPlanner dashboard with the weekly plan" loading="lazy" />
+            <img class="desk over" src="assets/img/projects/fitplanner-plan.webp" width="1200" height="750" alt="A generated workout with daily targets" loading="lazy" />
+          </div></div>
+          <div class="build-text">
+            <h3>FitPlanner</h3>
+            <p>Weekly workouts for four goals and three levels, at home or in the gym. It leaves out exercises that clash with your injuries.</p>
+            <ul class="kit"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PDF export</li></ul>
+            <a class="btn" href="https://github.com/aerincodes/fit-planner" target="_blank" rel="noopener">Read the code<svg aria-hidden="true"><use href="#go" /></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Receipts -->
+    <section class="receipts" id="receipts">
+      <div class="receipts-text">
+        <h2>Yes, I kept the receipts.</h2>
+        <p>Where I&rsquo;ve worked, what I studied, and certificates you can check yourself.</p>
+        <a class="btn" href="assets/resume/Aryan-Resume.pdf" download>Download my resume</a>
+      </div>
+      <div class="printer">
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper-clip"><div class="paper" id="paper">
+          <p class="paper-logo"><svg aria-hidden="true"><use href="#mark" /></svg>aerin</p>
+          <p class="paper-sub">Udaipur, Rajasthan, India</p>
+          <h3>Work</h3>
+          <dl>
+            <div><dt>AI Automation Developer</dt><dd>Nov 2026 to now</dd><dd class="where">Golden Birds Mining Pvt. Ltd.</dd></div>
+            <div><dt>Desktop Support &amp; Network Intern</dt><dd>Feb to Aug 2025</dd><dd class="where">Assure IT Infra, Udaipur</dd></div>
+          </dl>
+          <h3>Study</h3>
+          <dl>
+            <div><dt>Bachelor of Computer Applications</dt><dd>2023 to 2026</dd><dd class="where">Mohanlal Sukhadia University</dd></div>
+          </dl>
+          <h3>Certificates</h3>
+          <dl>
+            <div><dt>Cybersecurity Analyst simulation</dt><dd>Feb 2026</dd><dd class="where">Tata, on Forage. <a href="https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gmf3ypEXBj2wvfQWC_ifobHAoMjQs9s6bKS_bRSBHuoDC3SpqnEyf_1769920374592_completion_certificate.pdf" target="_blank" rel="noopener">Check it</a></dd></div>
+            <div><dt>Cyber job simulation</dt><dd>Feb 2026</dd><dd class="where">Deloitte, on Forage. <a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_bRSBHuoDC3SpqnEyf_1769907352714_completion_certificate.pdf" target="_blank" rel="noopener">Check it</a></dd></div>
+          </dl>
+          <p class="total"><span>Total</span><span>1 developer</span></p>
+          <div class="bars" aria-hidden="true"></div>
+          <p class="paper-end">No refunds. Thank you, come again.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact" id="contact">
+      <div class="contact-core"><canvas data-stage="contact" aria-hidden="true"></canvas></div>
+      <form class="charge" id="charge" novalidate>
+        <h2>Charge it up.</h2>
+        <p class="charge-sub">Every answer powers the core. Then your message goes straight to my WhatsApp.</p>
+
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="picks">
+            <label><input type="radio" name="need" value="a website" /><span>Website</span></label>
+            <label><input type="radio" name="need" value="a web app" /><span>Web app</span></label>
+            <label><input type="radio" name="need" value="an AI tool or automation" /><span>AI or automation</span></label>
+            <label><input type="radio" name="need" value="help figuring out what I need" /><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Your name</span><input id="who" type="text" autocomplete="name" /></label>
+        <label class="field"><span>The idea, in a line or two</span><textarea id="idea" rows="3"></textarea></label>
+
+        <div class="meter" id="meter" role="progressbar" aria-label="Core power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><i></i><i></i><b id="meter-text">Core at 0%</b></div>
+
+        <div class="row">
+          <a class="btn btn-fire" id="fire" href="https://wa.me/919777887178" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn btn-line" id="mail" href="mailto:aryanprof2308@gmail.com">Send by email</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name" aria-hidden="true">aerin</p>
+    <ul>
+      <li><a href="tel:+919777887178">+91 97778 87178</a></li>
+      <li><a href="mailto:aryanprof2308@gmail.com">aryanprof2308@gmail.com</a></li>
+      <li><a href="https://github.com/aerincodes" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/aryanprof/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p class="foot-line">Designed and built by Aryan.</p>
+  </footer>
+
+  <nav class="dock" id="dock" aria-label="Quick links">
+    <a href="#services">Services</a><a href="#builds">Builds</a><a href="#receipts">Receipts</a><a class="dock-hire" href="#contact">Hire me</a>
+  </nav>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
